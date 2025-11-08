@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Employee Master System";
+}
+
+<div ng-app="Editapp" ng-controller="EditEmployeeInfoController">
+    <div class="row">
+        <div class="card col-10">
+            <div class="card-header">
+                <h6>Edit Employee To Set Job Confirmation Date</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <label for="code" class="form-label">Employee Code</label>
+                        <select class="form-control" name="employeeCode" id="employeeCode" ng-model="employeeCode" style="height: 40px">
+                            <option ng-repeat="x in Employeedata" value="{{x.employeeCode}}">{{x.employeeCode}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-4" style="margin-top:auto">
+                        <button type="button" class="btn btn-primary" ng-click="searchEmployee()">Search Employee</button>
+                    </div>
+
+                </div>
+                <br />
+                <form>
+                    <div class="row mb-2">
+                        <div class="col-sm-4">
+                            <label for="code" class="form-label">Employee Code</label>
+                            <input type="text" class="form-control" id="code" ng-model="employee.employeeCode" disabled />
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="doj" class="form-label">Joining Date</label>
+                            <input type="date" class="form-control" id="doj" ng-model="employee.dateOfJoining" ng-value="employee.dateOfJoining | date:'yyyy-MM-dd'" disabled />
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="doc" class="form-label">Date of Confirmation</label>
+                            <input type="date" class="form-control" id="doc" ng-model="employee.dateOfConfirmation" />
+                        </div>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary" ng-click="jobConfirm()">Save</button>
+
+                </form>
+            </div>
+        </div>
+        <div class="card col-2">
+            <div class="card-body">
+                <a asp-controller="Home" asp-action="EmployeeInfoList">Back</a>
+            </div>
+        </div>
+    </div>
+</div>
+

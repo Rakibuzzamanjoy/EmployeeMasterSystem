@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Employee Master System";
+}
+
+<div ng-app="Repapp" ng-controller="EmployeeReportController">
+    <div class="row">
+        <div class="card col-8">
+            <div class="card-header">
+                <h6>Employee Attendance Report</h6>
+            </div>
+            <div class="card-body">
+                <form> 
+                    <div class="row" style="display:-webkit-inline-box;">
+                        <div class="mb-3">
+                            <label for="fdate" class="form-label">From Date</label>
+                            <input type="date" class="form-control" id="fdate" ng-model="employee.fdate" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="tdate" class="form-label">To Date</label>
+                            <input type="date" class="form-control" id="tdate" ng-model="employee.tdate" />
+                        </div> 
+                    </div>
+                    <div class="row">
+                        <div class="mb-3">
+                            <button type="button" class="btn btn-primary" ng-click="pdfView()">View Report</button>
+                        </div>
+                        <div class="mb-3">
+                            <button type="button" class="btn btn-primary" ng-click="excelView()">Excel Download</button>
+                        </div>
+                    </div>                    
+                </form>
+            </div>
+        </div>
+        <div class="card col-4">
+            <div class="card-body">
+                <a asp-controller="Home" asp-action="EmployeeInfoList">Back</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+﻿@{
+    ViewData["Title"] = "Employee Master System";
+}
+
+<div ng-app="SAPapp" ng-controller="AttendanceController">
+    <div class="row">
+        <div class="card col-8">
+            <div class="card-header">
+                <h6>Edit Employee Attendance For Out Time</h6>
+            </div>
+            <div class="card-body">
+                <div class="row" style="display: inline;">
+                    <div class="col-sm-4">
+                        <label for="employeeCode" class="form-label">Employee Code</label>
+                        <select class="form-control" name="employeeCode" id="employeeCode" ng-model="employee.employeeCode" style="height: 40px">
+                            <option value="">Select Employee Code</option>
+                            <option ng-repeat="x in Employeedata" value="{{x.employeeCode}}">{{x.employeeCode}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="Adate" class="form-label">Attendance Date</label>
+                        <input type="date" class="form-control" id="Adate" ng-model="employee.attendanceDate" ng-value="employee.attendanceDate | date:'yyyy-MM-dd'" />
+                    </div>
+                    <br/>
+                    <div class="col-sm-3">
+                        <button type="button" class="btn btn-primary" ng-click="searchAttendance()">Search</button>
+                    </div>
+                    
+                </div>
+                <form>
+                    
+                    <div class="col-sm-4">
+                        <label for="checkInTime" class="form-label">CheckIn Time</label>
+                        <input type="datetime-local" class="form-control" id="checkInTime" ng-model="employee.checkInTime" ng-value="employee.checkInTime | date:'yyyy-MM-ddThh:mm'" disabled />
+                    </div>
+                    <div class="col-sm-4">
+                        <label for="checkOutTime" class="form-label">CheckIn Time</label>
+                        <input type="datetime-local" class="form-control" id="checkOutTime" ng-model="employee.checkOutTime" />
+                    </div>
+
+                    <br />
+                    <button type="button" class="btn btn-primary" ng-click="editAttendance()">Save</button>
+                </form>
+            </div>
+        </div>
+        <div class="card col-4">
+            <div class="card-body">
+                <a asp-controller="Home" asp-action="EmployeeInfoList">Back</a>
+            </div>
+        </div>
+    </div>
+</div>

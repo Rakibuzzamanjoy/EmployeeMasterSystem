@@ -1,0 +1,124 @@
+﻿@{
+    ViewData["Title"] = "Employee Master System";
+}
+<style>
+    a{
+        text-decoration: none;
+    }
+ 
+</style>
+<div ng-app="SPapp" ng-controller="EmployeeController">
+    <div class="row">
+        <div class="card col-8">
+            <div class="card-header">
+                <h6>Employee - Dashboard</h6>
+            </div>
+            <div class="card-body">
+                <p>Name : {{attendancedata[0].employeeName}}</p>
+                <p>Designation : {{attendancedata[0].designation}}</p>
+                <p>In time : {{attendancedata[0].checkInTime}}</p>
+                <p>Date : {{attendancedata[0].attendanceDate | date:'yyyy-MM-dd'}}</p>
+            </div>
+
+        </div>
+        <div class="card col-4">
+
+            <div class="card-body">
+                <div class="row">
+                    <ul style="list-style:none">
+
+                        <li>
+                            <a asp-controller="Home" asp-action="CreateNewEmployee">
+                                Add New Employee
+                            </a>
+                        </li>
+                        <li>
+                            <a asp-controller="Home" asp-action="EditEmployeeInfo">
+                                Edit Employee
+                            </a>
+                        </li>
+                        <li>
+                            <a asp-controller="Home" asp-action="JobConfirmation">
+                                Job Confirmation
+                            </a>
+                        </li>
+                        <li>
+                            <a asp-controller="Home" asp-action="JobTermination">
+                                Job Termination
+                            </a>
+                        </li>
+                    </ul>
+
+                </div>
+                <div class="row">
+                    <a asp-controller="Home" asp-action="CreateEmployeeAttendance">Crate Attendance</a>
+
+                </div>
+                <div class="row">
+                    <a asp-controller="Home" asp-action="EditAttendanceForOutTime">Edit Attendance</a>
+
+                </div>
+                <div class="row">
+                    <a asp-controller="Home" asp-action="EmployeeReport">Download Report</a>
+                </div>                
+                
+            </div>
+
+        </div>
+    </div>
+    <br />
+    <div class="card">
+        <div class="card-header">Employee List</div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <td width="10%">
+                            Employee Code
+                        </td>
+                        <td width="20%">
+                            Name
+                        </td>
+                        <td width="20%">
+                            Designation
+                        </td>
+                        <td width="20%">
+                            Department
+                        </td>
+                        <td width="10%">
+                            Phone
+                        </td>
+                        <td width="20%">
+                            Email
+                        </td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="item in Employeedata">
+                        <td width="10%">
+                            {{item.employeeCode}}
+                        </td>
+                        <td width="20%">
+                            {{item.employeeName}}
+                        </td>
+                        <td width="20%">
+                            {{item.designation}}
+                        </td>
+                        <td width="20%">
+                            {{item.department}}
+                        </td>
+                        <td width="10%">
+                            {{item.employeePhone}}
+                        </td>
+                        <td width="20%">
+                            {{item.employeeEmail}}
+                        </td>
+                    </tr>                    
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+
